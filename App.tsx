@@ -5,41 +5,29 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { RootStackParamList } from './src/Navigation/navigation';
+import { Login } from './src/screens/Login';
+import { SplashScreen } from './src/screens/splash/index';
+import { PhoneNumberScreen } from './src/screens/PhoneNumberScreen';
+import { PhoneNumberConfirmScreen } from './src/screens/PhoneNumberConfirmScreen';
+import { OTPScreen } from './src/screens/OTPScreen';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+  const Stack = createNativeStackNavigator<RootStackParamList>();
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Stack.Navigator screenOptions = {{ headerShown: false }}>
+        <Stack.Screen name="SplashScreen" component={SplashScreen} />
+        <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="PhoneNumberScreen" component={PhoneNumberScreen} />
+        <Stack.Screen name="PhoneNumberConfirmScreen" component={PhoneNumberConfirmScreen} />
+        <Stack.Screen name="OTPScreen" component={OTPScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
